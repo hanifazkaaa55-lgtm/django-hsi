@@ -1,0 +1,199 @@
+<h1>Edit Siswa</h1>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <p>Nama</p>
+    <input type="text" name="nama" value="{{ siswa.nama }}">
+
+    <p>Umur</p>
+    <input type="number" name="umur" value="{{ siswa.umur }}">
+<div>
+    <label>Nama</label>
+    <input type="text" name="nama" value="{{ siswa.nama }}">
+</div>
+
+<div>
+    <label>Umur</label>{% extends 'base.html' %}
+
+{% block title %}Edit Siswa{% endblock %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-8">
+
+    <h1 class="text-3xl font-bold text-slate-900">
+        Edit Siswa
+    </h1>
+
+    <p class="text-gray-600 mb-6">
+        Perbarui data siswa di bawah ini
+    </p>
+
+    <hr class="mb-6">
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-4">
+            <label class="block font-medium mb-2">
+                Nama
+            </label>
+            <input
+                type="text"
+                name="nama"
+                value="{{ siswa.nama }}"
+                class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            >
+        </div>
+
+        <div class="mb-4">
+            <label class="block font-medium mb-2">
+                Umur
+            </label>
+            <input
+                type="number"
+                name="umur"
+                value="{{ siswa.umur }}"
+                class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            >
+        </div>
+
+        <div class="mb-4">
+            <label class="block font-medium mb-2">
+                Tanggal Lahir
+            </label>
+            <input
+                type="date"
+                name="tgl_lahir"
+                value="{{ siswa.tgl_lahir|date:'Y-m-d' }}"
+                class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            >
+        </div>
+
+        <div class="mb-4">
+            <label class="block font-medium mb-2">
+                Status Hadir
+            </label>
+
+            <div class="flex gap-6">
+                <label>
+                    <input
+                        type="radio"
+                        name="status_hadir"
+                        value="t"
+                        {% if siswa.status_hadir %}checked{% endif %}
+                    >
+                    Hadir
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="status_hadir"
+                        value="f"
+                        {% if not siswa.status_hadir %}checked{% endif %}
+                    >
+                    Tidak Hadir
+                </label>
+            </div>
+        </div>
+
+        <div class="mb-6">
+            <label class="block font-medium mb-2">
+                Nilai Akhir
+            </label>
+            <input
+                type="number"
+                name="nilai_akhir"
+                value="{{ siswa.nilai_akhir }}"
+                class="w-full border border-slate-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+            >
+        </div>
+
+        <div class="flex gap-3">
+            <button
+                type="submit"
+                class="bg-green-600 text-white px-5 py-2 rounded-lg hover:bg-green-700"
+            >
+                Update Data
+            </button>
+
+            <a
+                href="{% url 'siswa_list' %}"
+                class="bg-gray-500 text-white px-5 py-2 rounded-lg hover:bg-gray-600"
+            >
+                Batal
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
+    <input type="number" name="umur" value="{{ siswa.umur }}">
+</div>
+
+<div>
+    <label>Tanggal Lahir</label>
+    <input type="date" name="tgl_lahir" value="{{ siswa.tgl_lahir|date:'Y-m-d' }}">
+</div>
+
+<div>
+    <label>Status Hadir</label>
+
+    <input type="radio" name="status_hadir" value="t"> Hadir
+    <input type="radio" name="status_hadir" value="f"> Tidak Hadir
+</div>
+
+<div>
+    <label>Nilai Akhir</label>
+    <input type="number" name="nilai_akhir" value="{{ siswa.nilai_akhir }}">
+</div>
+
+<button type="submit">Update Data</button>
+
+<a href="{% url 'siswa_list' %}">
+    <button type="button">Batal</button>
+</a>
+    <br><br><div>
+    <label>Nama</label>
+    <input type="text" name="nama" value="{{ siswa.nama }}">
+</div>
+
+<div>
+    <label>Umur</label>
+    <input type="number" name="umur" value="{{ siswa.umur }}">
+</div>
+
+<div>
+    <label>Tanggal Lahir</label>
+    <input type="date" name="tgl_lahir" value="{{ siswa.tgl_lahir|date:'Y-m-d' }}">
+</div>
+
+<div>
+    <label>Status Hadir</label>
+
+    <input type="radio" name="status_hadir" value="1">
+    Hadir
+
+    <input type="radio" name="status_hadir" value="0">
+    Tidak Hadir
+</div>
+
+<div>
+    <label>Nilai Akhir</label>
+    <input type="number" name="nilai_akhir" value="{{ siswa.nilai_akhir }}">
+</div>
+
+<button type="submit">
+    Update Data
+</button>
+
+<a href="{% url 'siswa_list' %}">
+    Batal
+</a>
+
+    <button type="submit">Simpan</button>
+</form>
